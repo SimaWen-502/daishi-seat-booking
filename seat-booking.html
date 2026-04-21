@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>戴氏教育高新区总校 · 讲座选座</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+:root{
+ --red:#C0392B;--gold:#D4AC0D;--gold2:#F1C40F;
+ --bg:#FAFAF8;--bg2:#F2F0EB;--text:#2C2C2C;
+ --muted:#888;--border:#DDD;--green:#27AE60;
+ --blue:#2980B9;--w:38px;--g:6px;--aisle:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC','PingFang SC',sans-serif;min-height:100vh;padding-bottom:40px}
+
+.header{background:linear-gradient(135deg,#7B0000,#C0392B,#8B2020);padding:20px 16px 16px;text-align:center;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(192,57,43,.4)}
+.header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 12px)}
+.h-logo{font-family:'Noto Serif SC',serif;font-size:21px;font-weight:700;color:#fff;letter-spacing:3px;position:relative;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.h-logo em{color:var(--gold2);font-style:normal}
+.h-sub{font-size:11px;color:rgba(255,255,255,.7);letter-spacing:3px;margin-top:5px;position:relative}
+.h-bar{display:flex;align-items:center;gap:8px;margin:10px auto 0;max-width:260px;position:relative}
+.h-bar::before,.h-bar::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,.4))}
+.h-bar::after{background:linear-gradient(to left,transparent,rgba(255,255,255,.4))}
+.h-bar span{font-size:10px;color:rgba(255,255,255,.65);letter-spacing:2px;white-space:nowrap}
+
+.notice{background:linear-gradient(to right,#FEF9E7,#FDEBD0);border-bottom:2px solid var(--gold);padding:10px 16px;text-align:center;font-size:12px;color:#7D6608;font-weight:500;letter-spacing:.5px}
+.notice strong{color:var(--red)}
+
+.stats{display:flex;background:#fff;border-bottom:1px solid var(--border);padding:10px 0}
+.stat{flex:1;text-align:center;padding:0 8px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.sn{font-size:22px;font-weight:700;color:var(--red);line-height:1}
+.sn.g{color:var(--green)}.sn.m{color:var(--muted)}
+.sl{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.5px}
+
+.sync-bar{background:#fff;border-bottom:1px solid var(--border);padding:7px 16px;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#CCC;flex-shrink:0;transition:background .3s}
+.sync-dot.ok{background:var(--green);box-shadow:0 0 6px rgba(39,174,96,.5)}
+.sync-dot.err{background:var(--red)}
+.sync-dot.spin{background:var(--gold2);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.stage-area{padding:16px 16px 0}
+.stage{background:linear-gradient(135deg,#2C3E50,#3D5166);border-radius:10px 10px 0 0;padding:12px;text-align:center;position:relative;box-shadow:0 4px 15px rgba(44,62,80,.25)}
+.stage::after{content:'';position:absolute;bottom:-8px;left:10%;right:10%;height:8px;background:linear-gradient(to bottom,rgba(44,62,80,.15),transparent);border-radius:0 0 8px 8px}
+.stage-txt{font-size:11px;letter-spacing:6px;color:rgba(255,255,255,.9);font-weight:500}
+.lights{display:flex;justify-content:center;gap:12px;margin-top:6px}
+.light{width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2);animation:blink 2s infinite}
+.light:nth-child(2){animation-delay:.4s}.light:nth-child(3){animation-delay:.8s}.light:nth-child(4){animation-delay:1.2s}.light:nth-child(5){animation-delay:1.6s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.grid-wrap{padding:0 12px 16px;background:#fff;margin:0 16px;border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;overflow-x:auto;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.col-hs{display:flex;align-items:center;padding:10px 0 6px 32px;gap:0}
+.col-h{width:var(--w);text-align:center;font-size:10px;color:var(--muted);font-weight:600;flex-shrink:0}
+.rows{display:flex;flex-direction:column;gap:var(--g)}
+.seat-row{display:flex;align-items:center;gap:0}
+.rn{width:24px;text-align:center;font-size:10px;color:var(--muted);font-weight:600;flex-shrink:0;margin-right:6px}
+.aisle{width:var(--aisle);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.aisle-inner{width:2px;height:32px;background:linear-gradient(to bottom,transparent,#DDD,transparent);border-radius:1px}
+
+.seat{width:var(--w);height:36px;border-radius:5px 5px 3px 3px;border:1.5px solid #BDC3C7;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0;transition:all .15s;position:relative}
+.seat::before{content:'';position:absolute;top:0;left:4px;right:4px;height:3px;background:rgba(255,255,255,.6);border-radius:0 0 3px 3px}
+.seat.av{background:linear-gradient(to bottom,#EAFAF1,#D5F5E3);border-color:#82E0AA;color:#1E8449}
+.seat.av:active{transform:scale(.9)}
+.seat.sel{background:linear-gradient(to bottom,#FADBD8,#F1948A);border-color:var(--red);color:#fff;font-size:13px;box-shadow:0 2px 8px rgba(192,57,43,.4)}
+.seat.tk{background:linear-gradient(to bottom,#EAECEE,#D5D8DC);border-color:#BDC3C7;color:#BDC3C7;cursor:not-allowed;font-size:11px}
+.seat.mine{background:linear-gradient(to bottom,#D6EAF8,#7FB3D3);border-color:var(--blue);color:#fff;font-size:13px;cursor:default;box-shadow:0 2px 8px rgba(41,128,185,.35)}
+.seat.pillar{background:linear-gradient(to bottom,#784212,#6E2C00);border-color:#5D4037;color:rgba(255,255,255,.6);cursor:not-allowed;font-size:8px}
+
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.lb{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.lb.av{background:#EAFAF1;border:1.5px solid #82E0AA}
+.lb.sel{background:#F1948A;border:1.5px solid var(--red)}
+.lb.mine{background:#7FB3D3;border:1.5px solid var(--blue)}
+.lb.tk{background:#EAECEE;border:1.5px solid #BDC3C7}
+.lb.pl{background:#784212;border:1.5px solid #5D4037}
+
+/* MY BOOKING */
+.my-booking-box{margin:16px;background:linear-gradient(135deg,#EBF5FB,#D6EAF8);border:2px solid var(--blue);border-radius:12px;overflow:hidden;display:none}
+.mb-head{background:linear-gradient(135deg,#1A5276,var(--blue));padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.mb-title{font-size:12px;font-weight:700;color:#fff;letter-spacing:1px}
+.mb-status{font-size:10px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.2);padding:2px 8px;border-radius:10px}
+.mb-body{padding:14px 16px}
+.mb-seats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mb-chip{background:linear-gradient(135deg,#1A5276,var(--blue));color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(41,128,185,.3)}
+.mb-time{font-size:11px;color:var(--muted);margin-bottom:12px}
+.cancel-btn{width:100%;padding:11px;border:1.5px solid var(--red);border-radius:8px;background:#fff;color:var(--red);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.cancel-btn:active{background:#FADBD8}
+
+.locked-banner{margin:0 16px 4px;background:linear-gradient(to right,#FEF9E7,#FDEBD0);border:2px solid var(--gold);border-radius:12px;padding:12px 16px;text-align:center;display:none}
+.locked-banner p{font-size:12px;color:#7D6608;font-weight:500}
+
+.select-panel{margin:16px;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.sp-head{background:linear-gradient(to right,#FDFEFE,var(--bg2));padding:12px 16px;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:600}
+.sp-body{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:center}
+.badge{background:linear-gradient(135deg,#FADBD8,#F1948A);border:1px solid var(--red);color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;box-shadow:0 2px 6px rgba(192,57,43,.25);animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.hint{font-size:12px;color:#BDC3C7;font-style:italic}
+
+.cbtn{display:block;width:calc(100% - 32px);margin:0 16px 12px;padding:15px;border:none;border-radius:10px;background:linear-gradient(135deg,#C0392B,#922B21);color:#fff;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .2s;box-shadow:0 4px 15px rgba(192,57,43,.35)}
+.cbtn:active{transform:scale(.98)}
+.cbtn:disabled{background:#EAECEE;color:#BDC3C7;box-shadow:none;cursor:not-allowed}
+
+.admin-btn-wrap{padding:0 16px 12px}
+.admin-entry{width:100%;padding:11px;border:2px dashed #CCC;border-radius:10px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.admin-entry:hover{border-color:var(--red);color:var(--red)}
+
+/* QR */
+.qr-section{margin:0 16px 16px;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.qr-h{background:linear-gradient(to right,#FDFEFE,var(--bg2));padding:12px 16px;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:600}
+.qr-body{padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#qrcode canvas,#qrcode img{border-radius:8px;border:2px solid var(--border);display:block}
+.qr-tip{font-size:11px;color:var(--muted);text-align:center;line-height:1.7}
+.qr-link{font-size:10px;color:var(--blue);word-break:break-all;text-align:center;background:#EBF5FB;padding:8px 12px;border-radius:8px;border:1px dashed var(--blue);cursor:pointer}
+
+/* OVERLAYS */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:340px;overflow:hidden;transform:scale(.9) translateY(20px);transition:transform .25s;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:92vh;overflow-y:auto}
+.overlay.show .modal{transform:scale(1) translateY(0)}
+.mhead{padding:24px 20px 20px;text-align:center}
+.mhead.red{background:linear-gradient(135deg,#8B0000,#C0392B)}
+.mhead.blue{background:linear-gradient(135deg,#1A5276,#2980B9)}
+.mhead.dark{background:linear-gradient(135deg,#1A1A2E,#2C2C54)}
+.mhead.orange{background:linear-gradient(135deg,#784212,#E67E22)}
+.micon{font-size:40px;margin-bottom:8px}
+.mtitle{font-family:'Noto Serif SC',serif;font-size:20px;color:#fff;font-weight:700;letter-spacing:1px}
+.msub{font-size:11px;color:rgba(255,255,255,.7);margin-top:4px;letter-spacing:2px}
+
+.ticket{margin:16px;background:#FFFBF0;border:2px dashed var(--gold);border-radius:12px;padding:16px;position:relative}
+.ticket::before,.ticket::after{content:'';position:absolute;top:50%;transform:translateY(-50%);width:18px;height:18px;background:#fff;border-radius:50%;border:2px dashed var(--gold)}
+.ticket::before{left:-10px}.ticket::after{right:-10px}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #EEE}
+.trow:last-child{border-bottom:none}
+.tk2{font-size:11px;color:var(--muted)}
+.tv{font-size:13px;font-weight:700;color:var(--text)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip-b{background:linear-gradient(135deg,#1A5276,#2980B9);color:#fff;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.chip-r{background:linear-gradient(135deg,#8B0000,#C0392B);color:#fff;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
+
+.actions{padding:16px;display:flex;flex-direction:column;gap:10px}
+.bdone{padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,#C0392B,#922B21);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.bdone.blue{background:linear-gradient(135deg,#1A5276,#2980B9)}
+.bdanger{padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,#E74C3C,#C0392B);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.bcancel-modal{padding:11px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer}
+
+/* ADMIN */
+.admin-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.admin-label{font-size:11px;color:var(--muted);letter-spacing:1px;display:block;margin-bottom:6px}
+.admin-input{padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:15px;letter-spacing:4px;text-align:center;outline:none;transition:border .2s;width:100%}
+.admin-input:focus{border-color:#2C2C54}
+.admin-err{font-size:12px;color:var(--red);text-align:center;min-height:16px}
+.rec-list{background:var(--bg2);border-radius:10px;padding:12px;max-height:200px;overflow-y:auto}
+.rec-item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #EEE;font-size:12px;gap:8px}
+.rec-item:last-child{border-bottom:none}
+.rec-seats{color:var(--blue);font-weight:700;flex:1}
+.rec-time{color:var(--muted);font-size:10px;white-space:nowrap}
+.rec-empty{text-align:center;color:var(--muted);font-style:italic;font-size:12px;padding:8px 0}
+.rec-summary{text-align:center;font-size:11px;color:var(--muted);padding:8px 0 0;border-top:1px dashed #EEE;margin-top:4px}
+
+/* SETUP */
+.setup-screen{position:fixed;inset:0;background:rgba(14,14,20,.96);z-index:500;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
+.setup-screen.show{display:flex}
+.setup-box{background:#fff;border-radius:20px;padding:24px 20px;width:100%;max-width:380px;margin:auto}
+.setup-box h2{font-family:'Noto Serif SC',serif;font-size:18px;margin-bottom:6px;color:var(--text)}
+.setup-box .setup-sub{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.setup-step{background:var(--bg2);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:12px;color:var(--text);line-height:2.2}
+.setup-step strong{color:var(--red)}
+.setup-step code{background:#fff;border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px;color:#2980B9}
+.setup-inp{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:13px;margin-bottom:10px;outline:none}
+.setup-inp:focus{border-color:var(--blue)}
+.setup-ok{width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,#C0392B,#922B21);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.setup-demo{width:100%;padding:11px;border:2px solid var(--green);border-radius:10px;background:#fff;color:var(--green);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.setup-note{font-size:10px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;max-width:88vw;text-align:center;white-space:pre-line}
+
+footer{text-align:center;font-size:10px;color:#CCC;letter-spacing:1px;padding:16px}
+</style>
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+<div class="setup-screen" id="setupScreen">
+ <div class="setup-box">
+ <div style="font-size:34px;margin-bottom:8px;text-align:center">⚙️</div>
+ <h2 style="text-align:center">配置多人实时选座</h2>
+ <p class="setup-sub" style="text-align:center">请按步骤配置免费数据库<br>（一次配置，永久使用，无需梯子）</p>
+
+ <div class="setup-step">
+ <div>① 手机/电脑打开 <strong>supabase.com</strong>，注册免费账号</div>
+ <div>② 点击 <strong>New Project</strong>，填写项目名称，区域选 <strong>Southeast Asia</strong></div>
+ <div>③ 等待项目创建完成（约1分钟）</div>
+ <div>④ 左侧菜单点 <strong>SQL Editor</strong>，粘贴并运行以下代码：</div>
+ <div style="background:#1e1e2e;color:#cdd6f4;padding:10px;border-radius:8px;font-family:monospace;font-size:10px;line-height:1.6;margin-top:6px;word-break:break-all">
+ create table bookings (id text primary key, seats text, booked_at text);<br>
+ alter table bookings enable row level security;<br>
+ create policy "all" on bookings for all using (true) with check (true);
+ </div>
+ <div style="margin-top:8px">⑤ 左侧 <strong>Project Settings → API</strong></div>
+ <div>⑥ 复制 <strong>Project URL</strong> 和 <strong>anon public key</strong> 填入下方</div>
+ </div>
+
+ <input class="setup-inp" id="sbUrl" placeholder="Project URL: https://xxxx.supabase.co">
+ <input class="setup-inp" id="sbKey" placeholder="anon public key: eyJhbGci...">
+ <button class="setup-ok" onclick="saveConfig()">💾 保存并启动</button>
+ <button class="setup-demo" onclick="startDemo()">🖥️ 暂时使用单机演示模式</button>
+ <p class="setup-note">Supabase 免费额度：500MB数据库，永久免费层<br>已配置过？刷新页面自动加载</p>
+ </div>
+</div>
+
+<!-- MAIN UI -->
+<div id="mainUI">
+
+<div class="header">
+ <div class="h-logo">戴氏教育<em>高新区总校</em></div>
+ <div class="h-sub">讲座活动 · 在线选座系统</div>
+ <div class="h-bar"><span>每人最多选择 2 个座位</span></div>
+</div>
+
+<div class="notice">📌 座位先到先得，每人限选 <strong>2 个</strong>，确认后可退订</div>
+
+<div class="stats">
+ <div class="stat"><div class="sn g" id="sAvail">-</div><div class="sl">剩余座位</div></div>
+ <div class="stat"><div class="sn m" id="sTaken">-</div><div class="sl">已被预订</div></div>
+ <div class="stat"><div class="sn" id="sSel">0</div><div class="sl">您已选择</div></div>
+</div>
+
+<div class="sync-bar">
+ <div class="sync-dot spin" id="syncDot"></div>
+ <span id="syncTxt">正在连接...</span>
+</div>
+
+<div class="stage-area">
+ <div class="stage">
+ <div class="stage-txt">▶ 讲台 · 舞台</div>
+ <div class="lights">
+ <div class="light"></div><div class="light"></div><div class="light"></div>
+ <div class="light"></div><div class="light"></div>
+ </div>
+ </div>
+</div>
+
+<div class="grid-wrap">
+ <div class="col-hs" id="colHs"></div>
+ <div class="rows" id="rowsEl"></div>
+</div>
+
+<div class="legend">
+ <div class="leg"><div class="lb av"></div>可选</div>
+ <div class="leg"><div class="lb sel"></div>待确认</div>
+ <div class="leg"><div class="lb mine"></div>我的座位</div>
+ <div class="leg"><div class="lb tk"></div>已占</div>
+ <div class="leg"><div class="lb pl"></div>墙柱</div>
+</div>
+
+<!-- MY BOOKING BOX -->
+<div class="my-booking-box" id="myBookingBox">
+ <div class="mb-head">
+ <span class="mb-title">✅ 我的预订</span>
+ <span class="mb-status">已确认</span>
+ </div>
+ <div class="mb-body">
+ <div class="mb-seats" id="mbSeats"></div>
+ <div class="mb-time" id="mbTime"></div>
+ <button class="cancel-btn" onclick="openCancelConfirm()">↩ 退订座位</button>
+ </div>
+</div>
+
+<div class="locked-banner" id="lockedBanner">
+ <p>🔒 您已完成预订，座位已锁定。如需更改请点击上方"退订座位"按钮。</p>
+</div>
+
+<div class="select-panel" id="selectPanel">
+ <div class="sp-head">待确认的座位</div>
+ <div class="sp-body" id="spBody"><span class="hint">请点击上方绿色座位进行选择</span></div>
+</div>
+
+<button class="cbtn" id="confirmBtn" disabled onclick="openConfirm()">确认预订座位</button>
+
+<div class="admin-btn-wrap">
+ <button class="admin-entry" onclick="openAdmin()">🔐 管理员入口</button>
+</div>
+
+<!-- QR -->
+<div class="qr-section">
+ <div class="qr-h">📱 扫码分享此页面给参会者</div>
+ <div class="qr-body">
+ <div id="qrcode"></div>
+ <div class="qr-tip">将此页面部署上线后，扫码即可多人实时选座</div>
+ <div class="qr-link" id="qrLink" onclick="copyLink()">点击复制页面链接</div>
+ </div>
+</div>
+
+<footer>戴氏教育高新区总校 · 讲座选座系统 · 8排×6列</footer>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Confirm booking -->
+<div class="overlay" id="confirmOverlay">
+ <div class="modal">
+ <div class="mhead red"><div class="micon">🎟️</div><div class="mtitle">确认预订</div><div class="msub">请核对后提交</div></div>
+ <div style="padding:20px;text-align:center">
+ <p style="font-size:13px;color:#666;line-height:1.8;margin-bottom:16px">确认后座位立即锁定<br>如需更改可使用退订功能</p>
+ <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap" id="cPreview"></div>
+ </div>
+ <div class="actions">
+ <button class="bdone" onclick="doConfirm()">✓ 确认提交预订</button>
+ <button class="bcancel-modal" onclick="closeOverlay('confirmOverlay')">← 返回修改</button>
+ </div>
+ </div>
+</div>
+
+<!-- Success -->
+<div class="overlay" id="successOverlay">
+ <div class="modal">
+ <div class="mhead blue"><div class="micon">🎉</div><div class="mtitle">预订成功！</div><div class="msub">BOOKING CONFIRMED</div></div>
+ <div class="ticket">
+ <div class="trow"><span class="tk2">活动单位</span><span class="tv">戴氏教育高新区总校</span></div>
+ <div class="trow"><span class="tk2">活动类型</span><span class="tv">专题讲座</span></div>
+ <div class="trow"><span class="tk2">预订座位</span><div class="chips" id="tSeats"></div></div>
+ <div class="trow"><span class="tk2">预订时间</span><span class="tv" id="tTime"></span></div>
+ <div class="trow"><span class="tk2">入场提示</span><span class="tv" style="color:var(--red);font-size:11px">请记住座位号，对号入座</span></div>
+ </div>
+ <div class="actions">
+ <button class="bdone blue" onclick="closeOverlay('successOverlay')">完成</button>
+ </div>
+ </div>
+</div>
+
+<!-- Cancel confirm -->
+<div class="overlay" id="cancelOverlay">
+ <div class="modal">
+ <div class="mhead orange"><div class="micon">↩</div><div class="mtitle">确认退订？</div><div class="msub">CANCEL BOOKING</div></div>
+ <div style="padding:20px;text-align:center">
+ <p style="font-size:13px;color:#666;line-height:1.8;margin-bottom:16px">退订后座位立即释放<br>其他人可重新选择该座位</p>
+ <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap" id="cancelPreview"></div>
+ </div>
+ <div class="actions">
+ <button class="bdanger" onclick="doCancel()">确认退订</button>
+ <button class="bcancel-modal" onclick="closeOverlay('cancelOverlay')">取消</button>
+ </div>
+ </div>
+</div>
+
+<!-- Admin -->
+<div class="overlay" id="adminOverlay">
+ <div class="modal">
+ <div id="adminLoginView">
+ <div class="mhead dark"><div class="micon">🔐</div><div class="mtitle">管理员登录</div><div class="msub">ADMIN ACCESS</div></div>
+ <div class="admin-body">
+ <label class="admin-label">管理员密码</label>
+ <input class="admin-input" type="password" id="adminPwd" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()">
+ <div class="admin-err" id="adminErr"></div>
+ <button class="bdone" onclick="doLogin()">登 录</button>
+ <button class="bcancel-modal" onclick="closeOverlay('adminOverlay')">取 消</button>
+ </div>
+ </div>
+ <div id="adminPanelView" style="display:none">
+ <div class="mhead dark"><div class="micon">🛠️</div><div class="mtitle">管理员面板</div><div class="msub">ADMIN PANEL</div></div>
+ <div class="admin-body">
+ <div style="font-size:11px;letter-spacing:2px;color:var(--muted);text-align:center">📋 当前预订记录</div>
+ <div class="rec-list" id="recList"></div>
+ <button class="bdanger" onclick="openResetConfirm()">🗑️ 清零全部预订记录</button>
+ <button class="bcancel-modal" onclick="closeOverlay('adminOverlay')">退出管理</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- Reset confirm -->
+<div class="overlay" id="resetOverlay" style="z-index:300">
+ <div class="modal">
+ <div class="mhead orange"><div class="micon">⚠️</div><div class="mtitle">确认清零？</div><div class="msub">不可撤销</div></div>
+ <div style="padding:20px;text-align:center">
+ <p style="font-size:13px;color:#666;line-height:1.8">此操作将清除<strong style="color:var(--red)">所有预订记录</strong><br>所有座位恢复为可选状态<br>此操作不可撤销！</p>
+ </div>
+ <div class="actions">
+ <button class="bdanger" onclick="doReset()">⚠️ 确认清零所有记录</button>
+ <button class="bcancel-modal" onclick="closeOverlay('resetOverlay')">取消</button>
+ </div>
+ </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- QRCode lib (China-accessible CDN) -->
+<script src="https://cdn.bootcdn.net/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════
+const ADMIN_PWD = 'daishi2025';
+const ROWS = 8, MAX = 2;
+const CN = ['A','B','C','D','E','F'];
+const PILLARS = new Set(['2-F']);
+const TOTAL_VALID = ROWS * CN.length - PILLARS.size;
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let sbUrl = '', sbKey = '';
+let allBookings = {}; // { uid: { seats:[], booked_at:'' } }
+let myUid = '';
+let mySeats = [];
+let isConfirmed = false;
+let pendingSel = new Set();
+let isDemo = false;
+let pollTimer = null;
+
+// ═══════════════════════════════════════════
+// USER ID
+// ═══════════════════════════════════════════
+function getUid() {
+ let uid = localStorage.getItem('ds_uid');
+ if (!uid) { uid = 'u' + Date.now() + Math.random().toString(36).substr(2,5); localStorage.setItem('ds_uid', uid); }
+ return uid;
+}
+
+// ═══════════════════════════════════════════
+// BUILD GRID
+// ═══════════════════════════════════════════
+function buildGrid() {
+ const ch = document.getElementById('colHs');
+ const b = document.createElement('div'); b.style.cssText='width:30px;flex-shrink:0'; ch.appendChild(b);
+ CN.forEach((c,i) => {
+ const d=document.createElement('div'); d.className='col-h'; d.textContent=c; ch.appendChild(d);
+ if (i===1||i===3){const a=document.createElement('div');a.style.cssText='width:var(--aisle);flex-shrink:0';ch.appendChild(a);}
+ else if(i<CN.length-1){const g=document.createElement('div');g.style.cssText='width:var(--g);flex-shrink:0';ch.appendChild(g);}
+ });
+ const re = document.getElementById('rowsEl');
+ for(let r=1;r<=ROWS;r++){
+ const row=document.createElement('div');row.className='seat-row';
+ const rn=document.createElement('div');rn.className='rn';rn.textContent=r;row.appendChild(rn);
+ CN.forEach((c,i)=>{
+ const id=`${r}-${c}`, isPillar=PILLARS.has(id);
+ const s=document.createElement('div');s.className='seat';s.dataset.id=id;s.dataset.ci=i;
+ if(isPillar){s.classList.add('pillar');s.textContent='柱';}
+ else{s.addEventListener('click',()=>onSeatClick(id,i));}
+ row.appendChild(s);
+ if(i===1||i===3){const a=document.createElement('div');a.className='aisle';a.innerHTML='<div class="aisle-inner"></div>';row.appendChild(a);}
+ else if(i<CN.length-1){const g=document.createElement('div');g.style.cssText='width:var(--g);flex-shrink:0';row.appendChild(g);}
+ });
+ re.appendChild(row);
+ }
+}
+
+// ═══════════════════════════════════════════
+// SEAT INTERACTION
+// ═══════════════════════════════════════════
+function onSeatClick(id, ci) {
+ if (isConfirmed) { toast('您已完成预订，如需更改请先点击"退订座位"'); return; }
+ if (PILLARS.has(id)) return;
+ if (isTakenByOther(id)) { toast('该座位已被他人预订'); return; }
+ if (pendingSel.has(id)) { pendingSel.delete(id); }
+ else {
+ if (pendingSel.size >= MAX) { toast(`每人最多选 ${MAX} 个座位`); return; }
+ pendingSel.add(id);
+ }
+ renderSeats(); renderPanel();
+}
+
+function isTakenByOther(id) {
+ for (const uid in allBookings) {
+ if (uid === myUid) continue;
+ if ((allBookings[uid].seats||[]).includes(id)) return true;
+ }
+ return false;
+}
+
+// ═══════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════
+function renderSeats() {
+ let takenCount = 0;
+ document.querySelectorAll('.seat').forEach(el => {
+ const id = el.dataset.id, ci = +el.dataset.ci;
+ if (PILLARS.has(id)) return;
+ el.className = 'seat';
+ if (mySeats.includes(id)) { el.classList.add('mine'); el.textContent='我'; takenCount++; }
+ else if (isTakenByOther(id)) { el.classList.add('tk'); el.textContent='✕'; takenCount++; }
+ else if (pendingSel.has(id)) { el.classList.add('sel'); el.textContent='✓'; }
+ else { el.classList.add('av'); el.textContent=CN[ci]; }
+ });
+ document.getElementById('sAvail').textContent = TOTAL_VALID - takenCount;
+ document.getElementById('sTaken').textContent = takenCount;
+ document.getElementById('sSel').textContent = pendingSel.size;
+}
+
+function renderPanel() {
+ const box = document.getElementById('myBookingBox');
+ const locked = document.getElementById('lockedBanner');
+ const panel = document.getElementById('selectPanel');
+ const btn = document.getElementById('confirmBtn');
+ const body = document.getElementById('spBody');
+
+ if (isConfirmed) {
+ box.style.display = 'block';
+ locked.style.display = 'block';
+ panel.style.display = 'none';
+ btn.style.display = 'none';
+ const ms = document.getElementById('mbSeats'); ms.innerHTML='';
+ mySeats.forEach(id=>{const c=document.createElement('div');c.className='mb-chip';c.textContent=lbl(id);ms.appendChild(c);});
+ const cp = document.getElementById('cancelPreview'); cp.innerHTML='';
+ mySeats.forEach(id=>{const c=document.createElement('div');c.className='chip-b';c.textContent=lbl(id);cp.appendChild(c);});
+ } else {
+ box.style.display='none'; locked.style.display='none';
+ panel.style.display='block'; btn.style.display='block';
+ body.innerHTML='';
+ if (pendingSel.size===0) { body.innerHTML='<span class="hint">请点击上方绿色座位进行选择</span>'; btn.disabled=true; }
+ else {
+ sorted([...pendingSel]).forEach(id=>{const b=document.createElement('div');b.className='badge';b.textContent=lbl(id);body.appendChild(b);});
+ btn.disabled=false;
+ }
+ }
+}
+
+// ═══════════════════════════════════════════
+// CONFIRM
+// ═══════════════════════════════════════════
+function openConfirm() {
+ const p=document.getElementById('cPreview'); p.innerHTML='';
+ sorted([...pendingSel]).forEach(id=>{const c=document.createElement('div');c.className='chip-r';c.textContent=lbl(id);p.appendChild(c);});
+ showOverlay('confirmOverlay');
+}
+
+async function doConfirm() {
+ closeOverlay('confirmOverlay');
+ const seats = sorted([...pendingSel]);
+ const now = new Date();
+ const timeStr = `${now.getFullYear()}-${p2(now.getMonth()+1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`;
+
+ mySeats = seats; isConfirmed = true; pendingSel.clear();
+ localStorage.setItem('ds_booking_'+myUid, JSON.stringify({seats, time:timeStr}));
+ document.getElementById('mbTime').textContent = '预订时间：'+timeStr;
+
+ // Save to DB
+ if (!isDemo) await sbUpsert(myUid, seats, timeStr);
+ else allBookings[myUid] = {seats, booked_at: timeStr};
+
+ const ts=document.getElementById('tSeats'); ts.innerHTML='';
+ seats.forEach(id=>{const c=document.createElement('div');c.className='chip-b';c.textContent=lbl(id);ts.appendChild(c);});
+ document.getElementById('tTime').textContent = timeStr;
+
+ renderSeats(); renderPanel();
+ showOverlay('successOverlay');
+}
+
+// ═══════════════════════════════════════════
+// CANCEL
+// ═══════════════════════════════════════════
+function openCancelConfirm() { showOverlay('cancelOverlay'); }
+
+async function doCancel() {
+ closeOverlay('cancelOverlay');
+ if (!isDemo) await sbDelete(myUid);
+ else delete allBookings[myUid];
+ localStorage.removeItem('ds_booking_'+myUid);
+ mySeats=[]; isConfirmed=false;
+ renderSeats(); renderPanel();
+ toast('✅ 退订成功，座位已释放');
+}
+
+// ═══════════════════════════════════════════
+// SUPABASE API (REST - no SDK needed, no CDN dependency)
+// ═══════════════════════════════════════════
+async function sbFetch(path, opts={}) {
+ const res = await fetch(sbUrl+'/rest/v1/'+path, {
+ headers: {'apikey':sbKey,'Authorization':'Bearer '+sbKey,'Content-Type':'application/json','Prefer':'return=minimal',...(opts.headers||{})},
+ ...opts
+ });
+ return res;
+}
+
+async function sbLoadAll() {
+ try {
+ const res = await sbFetch('bookings?select=id,seats,booked_at');
+ if (!res.ok) throw new Error(await res.text());
+ const rows = await res.json();
+ const nb = {};
+ rows.forEach(r => { try { nb[r.id]={seats:JSON.parse(r.seats),booked_at:r.booked_at}; } catch(e){} });
+ allBookings = nb;
+ renderSeats(); renderPanel();
+ setSyncStatus('ok','实时同步中 · 每5秒刷新');
+ } catch(e) {
+ setSyncStatus('err','同步失败：'+e.message);
+ }
+}
+
+async function sbUpsert(uid, seats, time) {
+ await sbFetch('bookings', { method:'POST', headers:{'Prefer':'resolution=merge-duplicates,return=minimal'}, body: JSON.stringify({id:uid, seats:JSON.stringify(seats), booked_at:time}) });
+}
+
+async function sbDelete(uid) {
+ await sbFetch('bookings?id=eq.'+encodeURIComponent(uid), {method:'DELETE'});
+}
+
+// ═══════════════════════════════════════════
+// POLLING (5s refresh - works without WebSocket)
+// ═══════════════════════════════════════════
+function startPolling() {
+ sbLoadAll();
+ pollTimer = setInterval(sbLoadAll, 5000);
+}
+
+// ═══════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════
+function openAdmin() {
+ document.getElementById('adminLoginView').style.display='';
+ document.getElementById('adminPanelView').style.display='none';
+ document.getElementById('adminPwd').value='';
+ document.getElementById('adminErr').textContent='';
+ showOverlay('adminOverlay');
+ setTimeout(()=>document.getElementById('adminPwd').focus(),300);
+}
+
+function doLogin() {
+ if (document.getElementById('adminPwd').value===ADMIN_PWD) {
+ document.getElementById('adminLoginView').style.display='none';
+ document.getElementById('adminPanelView').style.display='';
+ renderRecList();
+ } else {
+ document.getElementById('adminErr').textContent='密码错误，请重试';
+ document.getElementById('adminPwd').value='';
+ }
+}
+
+function renderRecList() {
+ const el=document.getElementById('recList'); el.innerHTML='';
+ const records=Object.entries(allBookings).map(([uid,b])=>({seats:(b.seats||[]).map(lbl),time:b.booked_at||''}));
+ if(records.length===0){el.innerHTML='<div class="rec-empty">暂无预订记录</div>';return;}
+ records.forEach(r=>{
+ const d=document.createElement('div');d.className='rec-item';
+ d.innerHTML=`<span class="rec-seats">📍 ${r.seats.join('、')}</span><span class="rec-time">${r.time}</span>`;
+ el.appendChild(d);
+ });
+ const s=document.createElement('div');s.className='rec-summary';
+ s.textContent=`共 ${records.length} 条预订记录`;el.appendChild(s);
+}
+
+function openResetConfirm(){showOverlay('resetOverlay');}
+
+async function doReset() {
+ if(!isDemo){
+ // Supabase REST: id=not.is.null 匹配所有非空id（最稳妥的全量删除语法）
+ await sbFetch('bookings?id=not.is.null', {method:'DELETE'});
+ }
+ allBookings={};
+ localStorage.removeItem('ds_booking_'+myUid);
+ mySeats=[]; isConfirmed=false; pendingSel.clear();
+ closeOverlay('resetOverlay'); closeOverlay('adminOverlay');
+ renderSeats(); renderPanel();
+ toast('✅ 所有预订记录已清零，座位全部重置');
+}
+
+// ═══════════════════════════════════════════
+// SETUP & INIT
+// ═══════════════════════════════════════════
+function saveConfig() {
+ const u=document.getElementById('sbUrl').value.trim().replace(/\/$/,'');
+ const k=document.getElementById('sbKey').value.trim();
+ if(!u.startsWith('https://')||!k.startsWith('eyJ')){toast('请填写正确的 URL 和 Key');return;}
+ localStorage.setItem('ds_sb_url',u); localStorage.setItem('ds_sb_key',k);
+ document.getElementById('setupScreen').classList.remove('show');
+ boot(u,k);
+}
+
+function startDemo() {
+ isDemo=true;
+ document.getElementById('setupScreen').classList.remove('show');
+ setSyncStatus('ok','单机演示模式（不支持多人同步）');
+ boot(null,null);
+}
+
+function boot(url, key) {
+ sbUrl=url||''; sbKey=key||'';
+ myUid=getUid();
+
+ // Restore local booking
+ const saved=localStorage.getItem('ds_booking_'+myUid);
+ if(saved){
+ try{
+ const d=JSON.parse(saved);
+ mySeats=d.seats||[]; isConfirmed=mySeats.length>0;
+ document.getElementById('mbTime').textContent='预订时间：'+d.time;
+ if(isConfirmed) allBookings[myUid]={seats:mySeats,booked_at:d.time};
+ }catch(e){}
+ }
+
+ if(!isDemo) startPolling();
+ else { setSyncStatus('ok','演示模式'); renderSeats(); renderPanel(); }
+
+ generateQR();
+}
+
+// ═══════════════════════════════════════════
+// QR CODE
+// ═══════════════════════════════════════════
+function generateQR() {
+ const url=window.location.href;
+ document.getElementById('qrLink').textContent=url;
+ const el=document.getElementById('qrcode'); el.innerHTML='';
+ try{
+ new QRCode(el,{text:url,width:180,height:180,colorDark:'#1A1A1A',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+ }catch(e){el.textContent='请复制上方链接分享';}
+}
+
+function copyLink(){
+ const url=window.location.href;
+ navigator.clipboard.writeText(url).then(()=>toast('✅ 链接已复制')).catch(()=>toast('请手动复制：\n'+url));
+}
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function sorted(arr){return arr.sort((a,b)=>{const[ar,ac]=a.split('-'),[br,bc]=b.split('-');return parseInt(ar)-parseInt(br)||ac.localeCompare(bc);});}
+function lbl(id){const[r,c]=id.split('-');return `${r}排${c}`;}
+function p2(n){return String(n).padStart(2,'0');}
+function showOverlay(id){document.getElementById(id).classList.add('show');}
+function closeOverlay(id){document.getElementById(id).classList.remove('show');}
+function setSyncStatus(s,t){document.getElementById('syncDot').className='sync-dot '+s;document.getElementById('syncTxt').textContent=t;}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';clearTimeout(t._t);t._t=setTimeout(()=>t.style.opacity='0',3000);}
+
+// ═══════════════════════════════════════════
+// START — 自动检测：已有配置则跳过设置页
+const savedUrl = localStorage.getItem('ds_sb_url');
+const savedKey = localStorage.getItem('ds_sb_key');
+
+buildGrid();
+
+if (savedUrl && savedKey) {
+ // 已配置过，直接启动实时模式
+ boot(savedUrl, savedKey);
+ generateQR();
+} else {
+ // 首次使用，显示设置页
+ document.getElementById('setupScreen').classList.add('show');
+}
+</script>
+</body>
+</html>
